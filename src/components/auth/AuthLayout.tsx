@@ -1,3 +1,4 @@
+import BrandLogo from "../BrandLogo";
 import { useEffect, type ReactNode } from "react";
 
 export default function AuthLayout({
@@ -10,13 +11,13 @@ export default function AuthLayout({
   children: ReactNode;
 }) {
   useEffect(() => {
-    document.title = `${title} | Cadna Mart`;
+    document.title = `${title} | CMAFRICA`;
     document.getElementById("main-content")?.focus();
   }, [title]);
   return (
     <main id="main-content" tabIndex={-1} className="auth-main">
-      <a className="auth-brand" href="/" aria-label="Cadna Mart home">
-        <img src="/images/logo.png" alt="Cadna Mart" />
+      <a className="auth-brand" href="/" aria-label="CMAFRICA home">
+        <BrandLogo />
       </a>
       <header className="auth-heading">
         <h1>{title}</h1>

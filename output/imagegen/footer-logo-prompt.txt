@@ -1,0 +1,6 @@
+Tool: built-in image_gen
+Input: user-supplied footer logo
+Asset: public/images/footer-logo.png
+transparent_background: true
+
+Prepare the attached logo as a clean transparent PNG asset for a website footer. Preserve the supplied artwork exactly: purple smiling shopping bag with pink handle, pink rounded Mart lettering, small purple CADNA text above Mart, and the thick white sticker outline around the entire logo. Do not change spelling, typography, colors, proportions or arrangement. No redesign, no new details, no extra padding. Transparent background outside the white sticker outline. This is faithful asset extraction, not a new logo.

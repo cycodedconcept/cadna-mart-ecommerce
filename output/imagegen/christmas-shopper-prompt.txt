@@ -1,0 +1,6 @@
+Tool: built-in image_gen
+Reference: public/images/hero.png
+Asset: public/images/christmas-shopper.png
+transparent_background: true
+
+Edit the supplied original e-commerce banner. Extract ONLY the original smiling woman holding shopping bags as a transparent-background cutout, and add a realistic red velvet Christmas Santa cap with fluffy white trim and pom-pom on her head. Preserve her identity, face, skin tone, joyful expression, long black wavy hair, black outfit, gold jewelry, hands, exact pose and the red, black and pale-gold shopping bags from the reference. Do not invent a different woman. Keep the full cap and shopping bags inside the frame, naturally cropped at her waist as in the reference. Remove ALL existing background, purple/yellow panels, written text, buttons and carousel controls. No new text, logos, scenery or other people. Photorealistic, clean edges, transparent alpha background. This cutout will sit on the right of a purple/pink Christmas storefront hero.

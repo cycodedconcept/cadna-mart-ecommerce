@@ -1,0 +1,4 @@
+Tool: built-in image_gen
+Asset: public/images/santa-flight.png
+
+Create a transparent-background Christmas animation asset: cheerful Santa Claus in a beautiful red and gold flying sleigh cart overflowing with wrapped red, pink and gold gifts, pulled by two reindeer facing RIGHT and angled slightly upward. Side view, complete sleigh runners and all reindeer inside the frame. Warm polished illustration with realistic textures, festive and friendly. Compact wide 2:1 composition, no ground, no backdrop, no text, no logos, no border. Genuine alpha transparency. This single image will fly diagonally from bottom left to top right across a website.

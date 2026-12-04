@@ -19,6 +19,7 @@ import {
   navigate,
   subscribeLocation,
 } from "./features/auth/navigation";
+import FestiveSeason from "./components/FestiveSeason";
 import "./App.css";
 
 function App() {
@@ -116,6 +117,7 @@ function App() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+      <FestiveSeason />
       {account ??
         purchase ??
         (path === "/" ? <HomePage /> : <CataloguePage key={url} />)}

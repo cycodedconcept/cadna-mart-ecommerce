@@ -1,0 +1,4 @@
+Tool: built-in image_gen
+Asset: public/images/newsletter-transparent.png
+
+Edit this newsletter illustration into a transparent-background cutout. Preserve the purple 3D envelope, white letter with purple lines, gold @ symbol and pink percent tag, same composition and colors. Remove ALL background: the white top strip, purple rectangular backdrop and dark bottom strip. Keep white areas belonging to the letter itself. Only the isolated 3D objects should remain, with clean edges and alpha transparency. Keep objects fully in frame, small transparent margin. No new text or objects.

@@ -8,7 +8,7 @@ export default function StoreFooter() {
       <section className="newsletter">
         <div className="container newsletter-inner">
           <div>
-            <h2>Stay Ahead with Cadna Mart</h2>
+            <h2>Stay Ahead with CMAFRICA</h2>
             <p>
               Subscribe to receive exclusive deals, product launches, and
               <br /> insights — delivered straight to your inbox.
@@ -37,31 +37,23 @@ export default function StoreFooter() {
               </p>
             </form>
           </div>
-          <img src="/images/newsletter.png" alt="" loading="lazy" />
+          <img src="/images/newsletter-transparent.png" alt="" loading="lazy" />
         </div>
       </section>
       <footer id="footer">
         <div className="container">
           <div className="footer-grid">
             <div>
-              <img
-                className="footer-logo"
-                src="/images/footer-logo.png"
-                alt="Cadna Mart"
-                width={217}
-                height={80}
-                loading="lazy"
-                decoding="async"
-              />
+              <img className="brand-logo footer-brand-logo" src="/images/footer-logo.png" alt="CMAFRICA" />
               <p>
-                Cadna Mart is your trusted hybrid e-commerce platform. Sourcing
+                CMAFRICA is your trusted hybrid e-commerce platform. Sourcing
                 directly from manufacturers to bring you best prices.
               </p>
             </div>
             {[
               [
                 "ABOUT US",
-                "About Cadna Mart",
+                "About CMAFRICA",
                 "Careers",
                 "Privacy Policy",
                 "Terms & Conditions",
@@ -73,7 +65,7 @@ export default function StoreFooter() {
                 "Delivery Options",
                 "Return Policy",
               ],
-              ["GROW WITH CADNA", "Sell with Cadna", "Become an Investor"],
+              ["GROW WITH CMAFRICA", "Sell with CMAFRICA", "Become an Investor"],
             ].map(([title, ...links]) => (
               <div key={title}>
                 <h3>{title}</h3>
@@ -94,9 +86,9 @@ export default function StoreFooter() {
           </div>
           <div className="footer-bottom">
             <small>
-              © {new Date().getFullYear()} CADNA MART. ALL RIGHTS RESERVED.
+              © {new Date().getFullYear()} CMAFRICA. ALL RIGHTS RESERVED.
             </small>
-            <span>CADNA MART</span>
+            <span>CMAFRICA</span>
           </div>
         </div>
       </footer>
