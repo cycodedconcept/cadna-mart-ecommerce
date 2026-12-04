@@ -1,0 +1,4 @@
+Tool: built-in image_gen
+Asset: public/images/christmas-watercolor.png
+
+Using the attached Christmas card as style reference, create a wide horizontal watercolor decoration strip on a genuinely transparent background. On the left, a small Christmas evergreen tree with red ornaments and a friendly snowman in a red hat and green scarf. On the right, holly leaves, red berries, pine branches and two hanging red and green baubles. Keep the middle 50 percent completely empty and transparent. Soft hand-painted watercolor texture, muted sage greens, warm red and cream, matching the reference. All artwork contained inside the canvas, no text, no white card, no solid background, no frame. Wide 3:1 composition for a decorative band beneath e-commerce card content.

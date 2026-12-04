@@ -23,7 +23,7 @@ type Mode = "login" | "register" | "forgot" | "reset";
 const copy: Record<Mode, { title: string; subtitle: string; button: string }> =
   {
     login: {
-      title: "Welcome back to Cadna Mart",
+      title: "Welcome back to CMAFRICA",
       subtitle: "Sign in to your demo account.",
       button: "Sign in to demo",
     },
@@ -297,7 +297,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
             fail@example.com to preview a failed login.
           </p>
           <p className="auth-switch">
-            New to Cadna Mart? <a href={`/register${suffix}`}>Sign up</a>
+            New to CMAFRICA? <a href={`/register${suffix}`}>Sign up</a>
           </p>
         </>
       )}

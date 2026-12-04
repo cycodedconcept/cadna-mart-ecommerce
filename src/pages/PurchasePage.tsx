@@ -20,7 +20,7 @@ export default function PurchasePage({
     getServerPersistenceSnapshot,
   );
   useEffect(() => {
-    document.title = `${title} | Cadna Mart`;
+    document.title = `${title} | CMAFRICA`;
     document.getElementById("main-content")?.focus();
   }, [title]);
   return (
