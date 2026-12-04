@@ -1,37 +1,63 @@
-name: Frontend checks
+name: Frontend Checks and Production Deployment
 
 on:
   pull_request:
     branches: [develop, main]
+
   push:
     branches: [develop, main]
+
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: frontend-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
+    name: Validate Frontend
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm audit --audit-level=high
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linting
+        run: npm run lint
+
+      - name: Run type checking
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run security audit
+        run: npm audit --audit-level=high
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run end-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload browser test report
+        uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: browser-test-report
@@ -41,30 +67,58 @@ jobs:
           retention-days: 7
 
   deploy:
+    name: Deploy Cadna Mart to cPanel
     needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    if: |
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+       github.event_name == 'workflow_dispatch')
+
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run build
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production application
+        run: npm run build
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
-      - name: Upload dist/ to cPanel by SFTP
+
+      - name: Verify FTP configuration
         env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_PORT: ${{ secrets.SFTP_PORT }}
-          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
-          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_TARGET_DIR: ${{ secrets.FTP_TARGET_DIR }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          lftp --env-password -u "$SFTP_USERNAME" -p "$SFTP_PORT" "sftp://$SFTP_HOST" -e "
-            set sftp:auto-confirm yes;
-            set net:max-retries 2;
-            mirror --reverse --verbose --parallel=4 dist/ public_html/;
-            bye"
+          for var in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_TARGET_DIR; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing GitHub secret: $var"
+              exit 1
+            fi
+          done
+
+      - name: Deploy to cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: strict
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_TARGET_DIR }}
+          dangerous-clean-slate: false
