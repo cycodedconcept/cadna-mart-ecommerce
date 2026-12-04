@@ -1,3 +1,4 @@
+import HeroCarousel from "../components/home/HeroCarousel";
 import StoreHeader from "../components/StoreHeader";
 import StoreFooter from "../components/StoreFooter";
 import CategoryCard from "../components/catalogue/CategoryCard";
@@ -13,15 +14,10 @@ export default function HomePage() {
       <StoreHeader />
       <main id="main-content">
         <h1 className="visually-hidden">
-          Cadna Mart ? Shop smarter. Delivered faster.
+          CMAFRICA — Shop smarter. Delivered faster.
         </h1>
+        <HeroCarousel />
         <div className="container">
-          <a className="hero-banner" href="#deals">
-            <img
-              src="/images/hero.png"
-              alt="Welcome to Cadna Mart. Shop smarter. Delivered faster. Shop direct from manufacturers at unbeatable prices. Fast delivery across Nigeria. Shop now."
-            />
-          </a>
           <div id="deals">
             <ProductSection
               title="Grab the best"
@@ -73,10 +69,10 @@ export default function HomePage() {
           <section className="grow" id="grow">
             <span className="eyebrow">PARTNERSHIP</span>
             <h2>
-              Grow with <span>Cadna Mart</span>
+              Grow with <span>CMAFRICA</span>
             </h2>
             <p>
-              Grow, sell, and invest with Cadna Mart — your gateway to
+              Grow, sell, and invest with CMAFRICA — your gateway to
               <br /> opportunity and lasting impact.
             </p>
             <div className="partner-grid">
@@ -100,11 +96,7 @@ export default function HomePage() {
                   )
                 }
               >
-                <img
-                  src="/images/partner.png"
-                  alt="Partner with Cadna Mart. Be part of our growth journey. Earn as an investor."
-                  loading="lazy"
-                />
+                <img src="/images/partner.png" alt="Partner with CMAFRICA. Be part of our growth journey. Earn as an investor." loading="lazy" />
               </button>
             </div>
           </section>

@@ -72,7 +72,7 @@ export default function CataloguePage() {
           ? "Shop by category"
           : "All products";
   useEffect(() => {
-    document.title = `${title} | Cadna Mart`;
+    document.title = `${title} | CMAFRICA`;
   }, [title]);
   return (
     <>

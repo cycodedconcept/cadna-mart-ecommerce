@@ -29,7 +29,7 @@ export default function AccountLayout({
   const customerId = useAppSelector(selectCustomerId);
   const status = useAppSelector((state) => state.orders?.status ?? "idle");
   useEffect(() => {
-    document.title = `${title} | Cadna Mart`;
+    document.title = `${title} | CMAFRICA`;
     document.getElementById("main-content")?.focus();
   }, [title]);
   useEffect(() => {

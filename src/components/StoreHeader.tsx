@@ -19,15 +19,15 @@ export default function StoreHeader() {
         <a href="/catalogue">All Products</a>
       </nav>
       <div className="delivery-strip">
-        Free Delivery on Orders Above &#8358;50,000 |{" "}
+        Free Delivery on Orders Above &#8358;250,000 |{" "}
         <a href="/catalogue">Shop Now</a>
       </div>
       <header className="store-header container">
-        <a href="/" aria-label="Cadna Mart home">
-          <img className="brand-logo" src="/images/logo.png" alt="Cadna Mart" />
+        <a href="/" aria-label="CMAFRICA home">
+          <img className="brand-logo" src="/images/header-logo-transparent.png" alt="CMAFRICA" width={248} height={93} />
         </a>
         <a className="header-partner" href="/#grow">
-          Sell on Cadna
+          Sell on CMAFRICA
         </a>
         <a className="header-partner" href="/#grow">
           Earn as a Partner

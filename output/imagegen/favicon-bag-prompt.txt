@@ -1,0 +1,4 @@
+Tool: built-in image_gen
+Reference: public/images/footer-logo.png
+Asset: public/favicon-bag.png
+Prompt: Extract only the purple smiling shopping bag and pink handle. Remove all lettering, the white background and sticker outline. Preserve the white smile. Transparent alpha outside the bag and inside the handle, centered on a square canvas.

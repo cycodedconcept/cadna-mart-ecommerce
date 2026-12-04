@@ -1,0 +1,6 @@
+Tool: built-in image_gen
+transparent_background: true
+Asset: public/images/christmas-hamper-santa.png
+
+Prompt:
+Create a polished Christmas e-commerce hero illustration, transparent background, no text or logos. A generous wicker Christmas hamper in the lower foreground filled with wrapped red and gold gifts, biscuits and festive treats, tied with a luxurious red ribbon and evergreen sprigs. Above and behind the hamper, a cheerful Santa Claus rides a red and gold flying sleigh pulled by two reindeer, sweeping upward toward the right with a delicate golden sparkle trail. Premium warm 3D illustration with realistic materials, joyful and sophisticated. Compact balanced composition, all subjects fully within frame, square canvas. Designed to sit on a deep forest green website hero, legible at 500 pixels wide. No scenery rectangle, no ground backdrop, genuine alpha transparency.
